@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-s0e_t2i2_=zw$_3e^oe*%yxrew^8g885v72^_x*o_02#%v7z$h
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [https://marketplace-wsym.onrender.com]
 
 
 # Application definition

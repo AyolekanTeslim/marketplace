@@ -1,0 +1,9 @@
+<h1>My orders</h1>
+{% for order in orders %}
+  <div>
+    <h2>{{ order.listing.title }}</h2>
+    <p>Status: {{ order.status }}</p>
+{% if order.status == "pending" %}<a href="/order/{{ order.id }}/pay/">Pay now</a>{% endif %}
+  </div>
+{% endfor %}
+<a href="/">Back to marketplace</a>

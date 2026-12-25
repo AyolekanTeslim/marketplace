@@ -1,0 +1,70 @@
+from rest_framework import viewsets
+from .models import Category,Listing, Order
+from .serializers import CategorySerializer,ListingSerializer
+
+class CategoryViewSet(viewsets.ModelViewSet):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+
+class ListingViewSet(viewsets.ModelViewSet):
+    queryset = Listing.objects.all()
+    serializer_class = ListingSerializer
+
+from django.shortcuts import render
+
+def listing_page(request):
+    listings = Listing.objects.all()
+    return render(request, 'listings.html', {'listings': listings})
+
+from django.contrib.auth.models import User
+from django.contrib.auth.forms import UserCreationForm
+from django.shortcuts import redirect
+
+def signup(request):
+    form = UserCreationForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        return redirect('/login/')
+    return render(request, 'signup.html', {'form': form})
+from django.contrib.auth.decorators import login_required
+from django.forms import modelform_factory
+
+ListingForm = modelform_factory(Listing, fields=["title", "description", "price", "category"])
+
+@login_required(login_url="/login/")
+def add_listing(request):
+    form = ListingForm(request.POST or None)
+    if form.is_valid():
+        listing = form.save(commit=False)
+        listing.seller = request.user
+        listing.save()
+        return redirect("/")
+    return render(request, "add_listing.html", {"form": form})
+
+from django.shortcuts import get_object_or_404
+
+@login_required
+def buy(request, listing_id):
+    listing = get_object_or_404(Listing, id=listing_id)
+    if listing.seller == request.user:
+        return redirect('/')
+    Order.objects.create(listing=listing, buyer=request.user)
+    return redirect('/')
+
+@login_required
+def my_orders(request):
+    orders = Order.objects.filter(buyer=request.user)
+    return render(request, 'my_orders.html', {'orders': orders})
+
+@login_required
+def seller_orders(request):
+    orders = Order.objects.filter(listing__seller=request.user)
+    return render(request, 'seller_orders.html', {'orders': orders})
+
+@login_required
+def update_order(request, order_id, status):
+    order = get_object_or_404(Order, id=order_id, listing__seller=request.user)
+    if request.method == 'POST' and (order.status, status) in [('paid', 'shipped'), ('shipped', 'delivered')]:
+        order.status = status
+        order.save()
+    return redirect('/seller-orders/')

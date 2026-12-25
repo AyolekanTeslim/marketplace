@@ -1,0 +1,15 @@
+<h1>Orders on my listings</h1>
+{% for order in orders %}
+  <div>
+    <h2>{{ order.listing.title }}</h2>
+    <p>Buyer: {{ order.buyer.username }}</p>
+    <p>Status: {{ order.status }}</p>
+    {% if order.status == "paid" %}
+    <form method="post" action="/order/{{ order.id }}/shipped/">{% csrf_token %}<button type="submit">Mark shipped</button></form>
+    {% endif %}
+    {% if order.status == "shipped" %}
+    <form method="post" action="/order/{{ order.id }}/delivered/">{% csrf_token %}<button type="submit">Mark delivered</button></form>
+    {% endif %}
+  </div>
+{% endfor %}
+<a href="/">Back to marketplace</a>

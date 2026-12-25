@@ -1,12 +1,12 @@
 <h1>Marketplace</h1>
-<p><a href="/login/">Login</a> | <a href="/signup/">Sign up</a> | <a href="/add/">Add listing</a> | <a href="/my-orders/">My orders</a></p>
+<p><a href="/login/">Login</a> | <a href="/signup/">Sign up</a> | <a href="/add/">Add listing</a> | <a href="/my-orders/">My orders</a> | <a href="/seller-orders/">Seller orders</a></p>
 {% for item in listings %}
   <div>
     <h2>{{ item.title }}</h2>
     <p>{{ item.description }}</p>
     <p>Price: {{ item.price }}</p>
     <p>Category: {{ item.category.name }}</p>
-<a href="/buy/{{ item.id }}/">Buy</a>
+    <a href="/buy/{{ item.id }}/">Buy</a>
   </div>
 {% endfor %}
 <form method="post" action="/logout/">{% csrf_token %}<button type="submit">Log out</button></form>

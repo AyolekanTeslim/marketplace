@@ -15,6 +15,7 @@ class Listing(models.Model):
     category = models.ForeignKey(Category,on_delete=models.CASCADE)
     seller = models.ForeignKey(User,on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
+    image = models.ImageField(upload_to='listings/', blank=True, null=True)
     
     def __str__(self):
         return self.title

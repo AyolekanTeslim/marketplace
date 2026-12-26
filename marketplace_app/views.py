@@ -29,11 +29,11 @@ def signup(request):
 from django.contrib.auth.decorators import login_required
 from django.forms import modelform_factory
 
-ListingForm = modelform_factory(Listing, fields=["title", "description", "price", "category"])
+ListingForm = modelform_factory(Listing, fields=["title", "description", "price", "category", "image"])
 
 @login_required(login_url="/login/")
 def add_listing(request):
-    form = ListingForm(request.POST or None)
+    form = ListingForm(request.POST or None, request.FILES or None)
     if form.is_valid():
         listing = form.save(commit=False)
         listing.seller = request.user

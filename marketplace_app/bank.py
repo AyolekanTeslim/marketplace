@@ -5,13 +5,30 @@ from django.template import RequestContext, Template
 from .models import SellerProfile
 from .payments import paystack
 
-PAGE = """<h1>Your bank details</h1>
-<p>{{ message }}</p>
-<form method="post">{% csrf_token %}
-<p>Bank: <select name="bank">{% for b in banks %}<option value="{{ b.code }}">{{ b.name }}</option>{% endfor %}</select></p>
-<p>Account number: <input name="account_number" maxlength="10" required></p>
-<button type="submit">Save</button></form>
-<a href="/">Back to marketplace</a>"""
+PAGE = """{% extends "base.html" %}
+{% block content %}
+<style>
+    .auth-card { max-width: 420px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    .auth-card h1 { color: #0d5c45; margin-top: 0; text-align: center; }
+    .auth-card label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .auth-card select, .auth-card input { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; margin-bottom: 16px; }
+    .auth-card .btn-orange { width: 100%; padding: 12px; font-size: 16px; border: none; cursor: pointer; }
+    .auth-card .note { text-align: center; color: #0d5c45; font-weight: 600; }
+    .auth-card .back { display: block; text-align: center; margin-top: 16px; color: #0d5c45; font-weight: 600; }
+</style>
+<div class="auth-card">
+    <h1>Your bank details</h1>
+    <p class="note">{{ message }}</p>
+    <form method="post">{% csrf_token %}
+        <label>Bank</label>
+        <select name="bank">{% for b in banks %}<option value="{{ b.code }}">{{ b.name }}</option>{% endfor %}</select>
+        <label>Account number</label>
+        <input name="account_number" maxlength="10" required>
+        <button type="submit" class="btn btn-orange">Save</button>
+    </form>
+    <a class="back" href="/">Back to marketplace</a>
+</div>
+{% endblock %}"""
 
 
 @login_required(login_url="/login/")

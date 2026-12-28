@@ -1,15 +1,48 @@
-<h1>Orders on my listings</h1>
-{% for order in orders %}
-  <div>
-    <h2>{{ order.listing.title }}</h2>
-    <p>Buyer: {{ order.buyer.username }}</p>
-    <p>Status: {{ order.status }}</p>
-    {% if order.status == "paid" %}
-    <form method="post" action="/order/{{ order.id }}/shipped/">{% csrf_token %}<button type="submit">Mark shipped</button></form>
-    {% endif %}
-    {% if order.status == "shipped" %}
-    <form method="post" action="/order/{{ order.id }}/delivered/">{% csrf_token %}<button type="submit">Mark delivered</button></form>
-    {% endif %}
-  </div>
-{% endfor %}
-<a href="/">Back to marketplace</a>
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .orders-wrap { max-width: 700px; margin: 30px auto; padding: 0 16px; }
+    .orders-wrap h1 { color: #0d5c45; }
+    .order-card {
+        background: #fff;
+        padding: 18px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        margin-bottom: 16px;
+    }
+    .order-card h2 { margin: 0 0 8px; font-size: 18px; color: #0d5c45; }
+    .order-card p { margin: 0 0 10px; }
+    .status {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #e8f3ef;
+        color: #0d5c45;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    .status.pending { background: #fff1db; color: #b36b00; }
+    .order-card button { border: none; cursor: pointer; font-size: 15px; padding: 10px 16px; }
+    .back-link { color: #0d5c45; font-weight: 600; }
+</style>
+
+<div class="orders-wrap">
+    <h1>Orders on my listings</h1>
+    {% for order in orders %}
+    <div class="order-card">
+        <h2>{{ order.listing.title }}</h2>
+        <p>Buyer: {{ order.buyer.username }}</p>
+        <p>Status: <span class="status {{ order.status }}">{{ order.status }}</span></p>
+        {% if order.status == "paid" %}
+        <form method="post" action="/order/{{ order.id }}/shipped/">{% csrf_token %}<button type="submit" class="btn btn-orange">Mark shipped</button></form>
+        {% endif %}
+        {% if order.status == "shipped" %}
+        <form method="post" action="/order/{{ order.id }}/delivered/">{% csrf_token %}<button type="submit" class="btn btn-orange">Mark delivered</button></form>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p>No orders on your listings yet.</p>
+    {% endfor %}
+    <a class="back-link" href="/">Back to marketplace</a>
+</div>
+{% endblock %}

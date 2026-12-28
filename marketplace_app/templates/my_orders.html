@@ -1,9 +1,43 @@
-<h1>My orders</h1>
-{% for order in orders %}
-  <div>
-    <h2>{{ order.listing.title }}</h2>
-    <p>Status: {{ order.status }}</p>
-{% if order.status == "pending" %}<a href="/order/{{ order.id }}/pay/">Pay now</a>{% endif %}
-  </div>
-{% endfor %}
-<a href="/">Back to marketplace</a>
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .orders-wrap { max-width: 700px; margin: 30px auto; padding: 0 16px; }
+    .orders-wrap h1 { color: #0d5c45; }
+    .order-card {
+        background: #fff;
+        padding: 18px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        margin-bottom: 16px;
+    }
+    .order-card h2 { margin: 0 0 8px; font-size: 18px; color: #0d5c45; }
+    .order-card p { margin: 0 0 12px; }
+    .status {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #e8f3ef;
+        color: #0d5c45;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    .status.pending { background: #fff1db; color: #b36b00; }
+    .back-link { color: #0d5c45; font-weight: 600; }
+</style>
+
+<div class="orders-wrap">
+    <h1>My orders</h1>
+    {% for order in orders %}
+    <div class="order-card">
+        <h2>{{ order.listing.title }}</h2>
+        <p>Status: <span class="status {{ order.status }}">{{ order.status }}</span></p>
+        {% if order.status == "pending" %}
+        <a class="btn btn-orange" href="/order/{{ order.id }}/pay/">Pay now</a>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p>You have no orders yet.</p>
+    {% endfor %}
+    <a class="back-link" href="/">Back to marketplace</a>
+</div>
+{% endblock %}

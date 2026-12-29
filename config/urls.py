@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.contrib.auth import views as auth_views
 from rest_framework.routers import DefaultRouter
-from marketplace_app.views import CategoryViewSet, ListingViewSet,listing_page, signup, add_listing, buy, my_orders, seller_orders, update_order
+from marketplace_app.views import CategoryViewSet, ListingViewSet,listing_page, signup, add_listing, buy, my_orders, seller_orders, update_order, seller_profile
 
 router = DefaultRouter()
 router.register('categories', CategoryViewSet)
@@ -35,4 +35,4 @@ urlpatterns[:0]= [
 ]
 from marketplace_app.bank import bank_details
 
-urlpatterns[:0] = [path("bank-details/", bank_details)]
+urlpatterns[:0] = [path('seller/<str:username>/', seller_profile),path("bank-details/", bank_details)]

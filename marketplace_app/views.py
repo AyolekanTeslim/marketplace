@@ -68,3 +68,9 @@ def update_order(request, order_id, status):
         order.status = status
         order.save()
     return redirect('/seller-orders/')
+
+@login_required(login_url="/login/")
+def seller_profile(request, username):
+    seller = get_object_or_404(User, username=username)
+    listings = Listing.objects.filter(seller=seller)
+    return render(request, "seller_profile.html", {"seller": seller, "listings": listings})

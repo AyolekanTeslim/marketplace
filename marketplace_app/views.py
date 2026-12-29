@@ -54,7 +54,8 @@ def buy(request, listing_id):
 @login_required
 def my_orders(request):
     orders = Order.objects.filter(buyer=request.user)
-    return render(request, 'my_orders.html', {'orders': orders})
+    pending_count = orders.filter(status="pending").count()
+    return render(request, 'my_orders.html', {'orders': orders, 'pending_count': pending_count})
 
 @login_required
 def seller_orders(request):
@@ -68,9 +69,3 @@ def update_order(request, order_id, status):
         order.status = status
         order.save()
     return redirect('/seller-orders/')
-
-@login_required(login_url="/login/")
-def seller_profile(request, username):
-    seller = get_object_or_404(User, username=username)
-    listings = Listing.objects.filter(seller=seller)
-    return render(request, "seller_profile.html", {"seller": seller, "listings": listings})

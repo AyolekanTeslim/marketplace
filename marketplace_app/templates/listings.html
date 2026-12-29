@@ -47,6 +47,7 @@
       {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" style="width:100%;height:170px;object-fit:cover;border-radius:10px;margin-bottom:10px;">{% endif %}
       <div class="cat">{{ item.category.name }}</div>
       <h3>{{ item.title }}</h3>
+      <p style="font-size:14px;color:#555;margin:0 0 8px;">Sold by <a href="/seller/{{ item.seller.username }}/" style="color:#0d5c45;font-weight:600;">{{ item.seller.username }}</a></p>
       <p class="desc">{{ item.description }}</p>
       <div class="price">₦{{ item.price }}</div>
       <a class="btn" href="/buy/{{ item.id }}/">Buy</a>

@@ -13,9 +13,11 @@ class ListingViewSet(viewsets.ModelViewSet):
 from django.shortcuts import render
 
 def listing_page(request):
+    q = request.GET.get("q", "")
     listings = Listing.objects.all()
-    return render(request, 'listings.html', {'listings': listings})
-
+    if q:
+        listings = listings.filter(title__icontains=q)
+    return render(request, 'listings.html', {'listings': listings, 'q': q})
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect
@@ -54,8 +56,7 @@ def buy(request, listing_id):
 @login_required
 def my_orders(request):
     orders = Order.objects.filter(buyer=request.user)
-    pending_count = orders.filter(status="pending").count()
-    return render(request, 'my_orders.html', {'orders': orders, 'pending_count': pending_count})
+    return render(request, 'my_orders.html', {'orders': orders})
 
 @login_required
 def seller_orders(request):

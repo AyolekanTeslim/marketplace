@@ -81,3 +81,21 @@ def seller_profile(request, username):
     seller = get_object_or_404(User, username=username)
     listings = Listing.objects.filter(seller=seller)
     return render(request, "seller_profile.html", {"seller": seller, "listings": listings})
+
+@login_required(login_url="/login/")
+def edit_listing(request, listing_id):
+    listing = get_object_or_404(Listing, id=listing_id, seller=request.user)
+    form = ListingForm(request.POST or None, request.FILES or None, instance=listing)
+    if form.is_valid():
+        form.save()
+        return redirect("/seller/" + request.user.username + "/")
+    return render(request, "add_listing.html", {"form": form})
+
+@login_required(login_url="/login/")
+def delete_listing(request, listing_id):
+    listing = get_object_or_404(Listing, id=listing_id, seller=request.user)
+    sold = Order.objects.filter(listing=listing).exclude(status="pending").exists()
+    if request.method == "POST" and not sold:
+        listing.delete()
+        return redirect("/seller/" + request.user.username + "/")
+    return render(request, "delete_listing.html", {"listing": listing, "sold": sold})

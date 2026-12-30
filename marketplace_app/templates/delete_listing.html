@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:420px;margin:40px auto;background:#fff;padding:28px;border-radius:12px;text-align:center;">
+    {% if sold %}
+    <p><strong>{{ listing.title }}</strong> has paid orders, so it can't be deleted.</p>
+    {% else %}
+    <p>Delete <strong>{{ listing.title }}</strong>? This can't be undone.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-orange">Yes, delete it</button>
+    </form>
+    {% endif %}
+    <p><a href="/seller/{{ user.username }}/">Go back</a></p>
+</div>
+{% endblock %}

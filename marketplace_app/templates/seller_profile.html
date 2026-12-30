@@ -23,7 +23,12 @@
         <div class="body">
             <h3>{{ item.title }}</h3>
             <p class="price">₦{{ item.price }}</p>
-            <a class="btn btn-orange" href="/buy/{{ item.id }}/">Buy</a>
+            {% if user == seller %}
+<a class="btn" href="/edit/{{ item.id }}/">Edit</a>
+<a class="btn btn-orange" href="/delete/{{ item.id }}/">Delete</a>
+{% else %}
+<a class="btn btn-orange" href="/buy/{{ item.id }}/">Buy</a>
+{% endif %}
         </div>
     </div>
     {% empty %}

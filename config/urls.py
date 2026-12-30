@@ -36,3 +36,6 @@ urlpatterns[:0]= [
 from marketplace_app.bank import bank_details
 
 urlpatterns[:0] = [path('seller/<str:username>/', seller_profile),path("bank-details/", bank_details)]
+
+from marketplace_app.views import edit_listing, delete_listing
+urlpatterns[:0] = [path("edit/<int:listing_id>/", edit_listing), path("delete/<int:listing_id>/", delete_listing)]

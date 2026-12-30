@@ -45,13 +45,18 @@ def add_listing(request):
 
 from django.shortcuts import get_object_or_404
 
-@login_required
+@login_required(login_url="/login/")
 def buy(request, listing_id):
     listing = get_object_or_404(Listing, id=listing_id)
     if listing.seller == request.user:
         return redirect('/')
-    Order.objects.create(listing=listing, buyer=request.user)
-    return redirect('/')
+    if request.method == 'POST':
+        address = request.POST.get('address', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        if address and phone:
+            Order.objects.create(listing=listing, buyer=request.user, address=address, phone=phone[:20])
+            return redirect('/my-orders/')
+    return render(request, 'checkout.html', {'listing': listing})
 
 @login_required
 def my_orders(request):

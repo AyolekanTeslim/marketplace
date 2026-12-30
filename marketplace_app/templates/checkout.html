@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:420px;margin:30px auto;background:#fff;padding:28px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+    <h1 style="color:#0d5c45;margin-top:0;">Delivery details</h1>
+    <p>{{ listing.title }}: <strong>₦{{ listing.price }}</strong></p>
+    <form method="post">
+        {% csrf_token %}
+        <p><label>Delivery address<br>
+        <textarea name="address" rows="3" required style="width:100%;padding:10px;font-size:16px;"></textarea></label></p>
+        <p><label>Phone number<br>
+        <input name="phone" type="tel" maxlength="20" required style="width:100%;padding:10px;font-size:16px;"></label></p>
+        <button type="submit" class="btn btn-orange" style="width:100%;">Place order</button>
+    </form>
+</div>
+{% endblock %}

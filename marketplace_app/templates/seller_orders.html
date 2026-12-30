@@ -32,6 +32,8 @@
     <div class="order-card">
         <h2>{{ order.listing.title }}</h2>
         <p>Buyer: {{ order.buyer.username }}</p>
+        <p>Deliver to: {{ order.address }}</p>
+        <p>Phone: {{ order.phone }}</p>
         <p>Status: <span class="status {{ order.status }}">{{ order.status }}</span></p>
         {% if order.status == "paid" %}
         <form method="post" action="/order/{{ order.id }}/shipped/">{% csrf_token %}<button type="submit" class="btn btn-orange">Mark shipped</button></form>

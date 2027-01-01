@@ -47,6 +47,8 @@ def add_listing(request):
     return render(request, "add_listing.html", {"form": form})
 
 from django.shortcuts import get_object_or_404
+from django.db.models import Avg
+from .models import Review
 
 @login_required(login_url="/login/")
 def buy(request, listing_id):
@@ -111,3 +113,16 @@ def confirm_received(request, order_id):
         order.status = "received"
         order.save()
     return redirect("/my-orders/")
+
+@login_required(login_url="/login/")
+def leave_review(request, order_id):
+    order = get_object_or_404(Order, id=order_id, buyer=request.user, status="received")
+    if Review.objects.filter(order=order).exists():
+        return redirect("/my-orders/")
+    if request.method == "POST":
+        rating = int(request.POST.get("rating", 5))
+        rating = max(1, min(5, rating))
+        comment = request.POST.get("comment", "").strip()[:300]
+        Review.objects.create(order=order, seller=order.listing.seller, buyer=request.user, rating=rating, comment=comment)
+        return redirect("/my-orders/")
+    return render(request, "review.html", {"order": order})

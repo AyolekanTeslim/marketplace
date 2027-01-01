@@ -36,3 +36,11 @@ class Order(models.Model):
 class SellerProfile(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     subaccount_code = models.CharField(max_length=100, blank=True)
+
+class Review(models.Model):
+    order = models.OneToOneField(Order, on_delete=models.CASCADE)
+    seller = models.ForeignKey(User, on_delete=models.CASCADE, related_name='reviews')
+    buyer = models.ForeignKey(User, on_delete=models.CASCADE, related_name='reviews_written')
+    rating = models.IntegerField()
+    comment = models.CharField(max_length=300, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)

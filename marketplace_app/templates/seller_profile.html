@@ -14,6 +14,11 @@
 <div class="profile-head">
     <h1>{{ seller.username }}</h1>
     <p>{{ listings|length }} item{{ listings|length|pluralize }} for sale</p>
+    {% if average %}
+    <p style="color:#b36b00;font-weight:bold;">{{ average|floatformat:1 }} out of 5 from {{ reviews|length }} review{{ reviews|length|pluralize }}</p>
+    {% else %}
+    <p style="color:#777;">No reviews yet.</p>
+    {% endif %}
 </div>
 
 <div class="grid">
@@ -35,4 +40,13 @@
     <p>This seller has no listings yet.</p>
     {% endfor %}
 </div>
+{% if reviews %}
+<h2 style="color:#0d5c45;margin-top:30px;">Reviews</h2>
+{% for r in reviews %}
+<div style="background:#fff;padding:14px 18px;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+    <strong style="color:#b36b00;">{{ r.rating }} out of 5</strong> from {{ r.buyer.username }}
+    {% if r.comment %}<p style="margin:6px 0 0;">{{ r.comment }}</p>{% endif %}
+</div>
+{% endfor %}
+{% endif %}
 {% endblock %}

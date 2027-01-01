@@ -37,6 +37,9 @@
         {% if order.status == "delivered" %}
         <form method="post" action="/order/{{ order.id }}/received/">{% csrf_token %}<button type="submit" class="btn btn-orange">Confirm received</button></form>
         {% endif %}
+        {% if order.status == "received" %}
+        <a class="btn" href="/order/{{ order.id }}/review/">Rate seller</a>
+        {% endif %}
     </div>
     {% empty %}
     <p>You have no orders yet.</p>

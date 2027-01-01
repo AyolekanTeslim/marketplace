@@ -83,8 +83,9 @@ def update_order(request, order_id, status):
 def seller_profile(request, username):
     seller = get_object_or_404(User, username=username)
     listings = Listing.objects.filter(seller=seller)
-    return render(request, "seller_profile.html", {"seller": seller, "listings": listings})
-
+    reviews = Review.objects.filter(seller=seller).order_by("-created_at")
+    average = reviews.aggregate(Avg("rating"))["rating__avg"]
+    return render(request, "seller_profile.html", {"seller": seller, "listings": listings, "reviews": reviews, "average": average})
 @login_required(login_url="/login/")
 def edit_listing(request, listing_id):
     listing = get_object_or_404(Listing, id=listing_id, seller=request.user)

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:420px;margin:40px auto;background:#fff;padding:28px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+    <h1 style="color:#0d5c45;margin-top:0;">Rate your seller</h1>
+    <p>{{ order.listing.title }}, sold by <strong>{{ order.listing.seller.username }}</strong></p>
+    <form method="post">
+        {% csrf_token %}
+        <p><label>Rating<br>
+        <select name="rating" style="width:100%;padding:10px;font-size:16px;">
+            <option value="5">5 stars, excellent</option>
+            <option value="4">4 stars, good</option>
+            <option value="3">3 stars, okay</option>
+            <option value="2">2 stars, poor</option>
+            <option value="1">1 star, bad</option>
+        </select></label></p>
+        <p><label>Comment, optional<br>
+        <textarea name="comment" rows="3" maxlength="300" style="width:100%;padding:10px;font-size:16px;"></textarea></label></p>
+        <button type="submit" class="btn btn-orange" style="width:100%;">Send review</button>
+    </form>
+</div>
+{% endblock %}

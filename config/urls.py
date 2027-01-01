@@ -42,3 +42,6 @@ urlpatterns[:0] = [path("edit/<int:listing_id>/", edit_listing), path("delete/<i
 
 from marketplace_app.views import confirm_received
 urlpatterns[:0] = [path("order/<int:order_id>/received/", confirm_received)]
+
+from marketplace_app.views import leave_review
+urlpatterns[:0] = [path("order/<int:order_id>/review/", leave_review)]

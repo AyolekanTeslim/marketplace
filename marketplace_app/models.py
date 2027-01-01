@@ -44,3 +44,7 @@ class Review(models.Model):
     rating = models.IntegerField()
     comment = models.CharField(max_length=300, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+class ListingImage(models.Model):
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name='extra_images')
+    image = models.ImageField(upload_to='listings/')

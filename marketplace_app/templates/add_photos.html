@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:420px;margin:40px auto;background:#fff;padding:28px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+    <h1 style="color:#0d5c45;margin-top:0;">Add more photos</h1>
+    <p>{{ listing.title }}. You can pick up to 6 photos at once.</p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <p><input type="file" name="photos" accept="image/*" multiple required></p>
+        <button type="submit" class="btn btn-orange" style="width:100%;">Upload</button>
+    </form>
+    <p><a href="/listing/{{ listing.id }}/">Go back</a></p>
+</div>
+{% endblock %}

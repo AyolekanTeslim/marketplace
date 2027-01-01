@@ -49,6 +49,7 @@ def add_listing(request):
 from django.shortcuts import get_object_or_404
 from django.db.models import Avg
 from .models import Review
+from .models import ListingImage
 
 @login_required(login_url="/login/")
 def buy(request, listing_id):
@@ -126,3 +127,16 @@ def leave_review(request, order_id):
         Review.objects.create(order=order, seller=order.listing.seller, buyer=request.user, rating=rating, comment=comment)
         return redirect("/my-orders/")
     return render(request, "review.html", {"order": order})
+
+def listing_detail(request, listing_id):
+    listing = get_object_or_404(Listing, id=listing_id)
+    return render(request, "listing_detail.html", {"listing": listing})
+
+@login_required(login_url="/login/")
+def add_photos(request, listing_id):
+    listing = get_object_or_404(Listing, id=listing_id, seller=request.user)
+    if request.method == "POST":
+        for f in request.FILES.getlist("photos")[:6]:
+            ListingImage.objects.create(listing=listing, image=f)
+        return redirect("/listing/" + str(listing.id) + "/")
+    return render(request, "add_photos.html", {"listing": listing})

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:700px;margin:30px auto;background:#fff;padding:24px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+    {% if listing.image %}
+    <img id="main-photo" src="{{ listing.image.url }}" alt="{{ listing.title }}" style="width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:#f3f3f3;">
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        <img src="{{ listing.image.url }}" onclick="document.getElementById('main-photo').src=this.src" style="width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer;">
+        {% for p in listing.extra_images.all %}
+        <img src="{{ p.image.url }}" onclick="document.getElementById('main-photo').src=this.src" style="width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer;">
+        {% endfor %}
+    </div>
+    {% endif %}
+    <h1 style="color:#0d5c45;">{{ listing.title }}</h1>
+    <p style="font-size:22px;font-weight:bold;">₦{{ listing.price }}</p>
+    <p>{{ listing.description }}</p>
+    <p>Sold by <a href="/seller/{{ listing.seller.username }}/" style="color:#0d5c45;font-weight:600;">{{ listing.seller.username }}</a></p>
+    {% if user == listing.seller %}
+    <a class="btn" href="/listing/{{ listing.id }}/photos/">Add more photos</a>
+    {% else %}
+    <a class="btn btn-orange" href="/buy/{{ listing.id }}/">Buy</a>
+    {% endif %}
+</div>
+{% endblock %}

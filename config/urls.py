@@ -39,3 +39,6 @@ urlpatterns[:0] = [path('seller/<str:username>/', seller_profile),path("bank-det
 
 from marketplace_app.views import edit_listing, delete_listing
 urlpatterns[:0] = [path("edit/<int:listing_id>/", edit_listing), path("delete/<int:listing_id>/", delete_listing)]
+
+from marketplace_app.views import confirm_received
+urlpatterns[:0] = [path("order/<int:order_id>/received/", confirm_received)]

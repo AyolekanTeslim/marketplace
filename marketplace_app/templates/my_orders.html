@@ -27,13 +27,15 @@
 
 <div class="orders-wrap">
     <h1>My orders</h1>
-    <p>You have {{ orders|length }} order{{ orders|length|pluralize }}{% if pending_count %}, {{ pending_count }} waiting for payment{% endif %}.</p>
     {% for order in orders %}
     <div class="order-card">
         <h2>{{ order.listing.title }}</h2>
         <p>Status: <span class="status {{ order.status }}">{{ order.status }}</span></p>
         {% if order.status == "pending" %}
         <a class="btn btn-orange" href="/order/{{ order.id }}/pay/">Pay now</a>
+        {% endif %}
+        {% if order.status == "delivered" %}
+        <form method="post" action="/order/{{ order.id }}/received/">{% csrf_token %}<button type="submit" class="btn btn-orange">Confirm received</button></form>
         {% endif %}
     </div>
     {% empty %}

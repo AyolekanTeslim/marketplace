@@ -102,3 +102,11 @@ def delete_listing(request, listing_id):
         listing.delete()
         return redirect("/seller/" + request.user.username + "/")
     return render(request, "delete_listing.html", {"listing": listing, "sold": sold})
+
+@login_required(login_url="/login/")
+def confirm_received(request, order_id):
+    order = get_object_or_404(Order, id=order_id, buyer=request.user)
+    if request.method == "POST" and order.status == "delivered":
+        order.status = "received"
+        order.save()
+    return redirect("/my-orders/")

@@ -14,10 +14,13 @@ from django.shortcuts import render
 
 def listing_page(request):
     q = request.GET.get("q", "")
+    category = request.GET.get("category", "")
     listings = Listing.objects.all()
     if q:
         listings = listings.filter(title__icontains=q)
-    return render(request, 'listings.html', {'listings': listings, 'q': q})
+    if category.isdigit():
+        listings = listings.filter(category_id=category)
+    return render(request, 'listings.html', {'listings': listings, 'q': q, 'category': category, 'categories': Category.objects.all()})
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect

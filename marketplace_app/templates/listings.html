@@ -43,6 +43,12 @@
   <input id="search-box" name="q" placeholder="Search items" style="flex:1;padding:10px 14px;border:1px solid #ccc;border-radius:24px;font-size:16px;">
   <button type="submit" class="btn btn-orange">Search</button>
 </form>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+  <a class="btn {% if not category %}btn-orange{% endif %}" href="/#listings">All</a>
+  {% for c in categories %}
+  <a class="btn {% if category == c.id|stringformat:'s' %}btn-orange{% endif %}" href="/?category={{ c.id }}#listings">{{ c.name }}</a>
+  {% endfor %}
+</div>
 <h2 id="listings">Latest listings</h2>
 <div class="grid">
   {% for item in listings %}
